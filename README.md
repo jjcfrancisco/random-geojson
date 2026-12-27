@@ -39,20 +39,40 @@ random-geojson [OPTIONS]
 - `--output-file <OUTPUT_FILE>`  
   File name to save the generated GeoJSON (default: `random.geojson`)
 
-### Example
+### Examples
 
 Generate 10 random points in WGS84 with 3 properties per feature and pretty-printed output:
 
-```
+```sh
 random-geojson --length 10 --geometry-type Point --num-properties 3 --pretty -o mydata.geojson
 ```
+
+Generate five lines. `--length` sets the number of features, not the number of points in each line:
+
+```sh
+random-geojson --geometry-type LineString --length 5 -o lines.geojson
+```
+
+Generate three polygons with one property each, using `4326` as an alias for WGS84:
+
+```sh
+random-geojson --geometry-type Polygon --length 3 --num-properties 1 --coordinate-system 4326 -o polygons.geojson
+```
+
+Let the CLI choose a geometry type at random for each of 20 features:
+
+```sh
+random-geojson --geometry-type All --length 20 -o mixed.geojson
+```
+
+`All` is the default. A single run need not include all three types. If you need a specific count of each type, run the individual commands above.
 
 ## Output
 
 The tool generates a valid GeoJSON `FeatureCollection` with the specified number of features and properties. Each feature has a unique UUID as its `id`, random geometry, and random property values.
 
 ## To do
-- [ ] Add examples
+- [x] Add examples
 - [ ] Allow fine-grained control over generated property types and values
 
 ## License
